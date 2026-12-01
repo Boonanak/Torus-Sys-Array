@@ -28,7 +28,7 @@ module emu_top_tb();
             SW[5:1] = 5'b00011; // running benchmark 2
             KEY[0] <= 0;     repeat(100000) @(posedge CLOCK_50);
             KEY[0] <= 1;     repeat(750000) @(posedge CLOCK_50);
-            SW[9:6] = 4'b0100; // Clock at 3.1 MHz
+            SW[9:6] = 4'b0001; // Clock at 25 MHz
             SW[5:1] = 5'b00111; // running benchmark 3
             KEY[0] <= 0;     repeat(100000) @(posedge CLOCK_50);
             KEY[0] <= 1;     repeat(250000) @(posedge CLOCK_50);
@@ -42,6 +42,10 @@ module emu_top_tb();
             KEY[0] <= 1;      repeat(50000) @(posedge CLOCK_50);
             SW[9:6] = 4'b0000; // Clock at 50 MHz
             SW[5:1] = 5'b10001; // running benchmark 6
+            KEY[0] <= 0;        repeat(500) @(posedge CLOCK_50);
+            KEY[0] <= 1;      repeat(50000) @(posedge CLOCK_50);
+            SW[9:6] = 4'b0000; // Clock at 50 MHz
+            SW[5:1] = 5'b10011; // running benchmark 7
             KEY[0] <= 0;        repeat(500) @(posedge CLOCK_50);
             KEY[0] <= 1;      repeat(50000) @(posedge CLOCK_50);
 			$stop;					

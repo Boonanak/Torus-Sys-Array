@@ -16,8 +16,12 @@ always_comb case(addr_i)
          6: data_o = width_p ' (36'b0001_00000101_00000110_00000111_00001000); // 0x105060708
                                  // # READ [0 ... 0] (incorrect) from Address 1
          7: data_o = width_p ' (36'b0001_000000_000001_000000_000000_00_001000); // 0x100100008
+                                 // # READ [0 ... 0] (incorrect) from Address 1
+         8: data_o = width_p ' (36'b0001_000000_000001_000000_000000_00_001000); // 0x100100008
+                                 // # READ [0 ... 0] (incorrect) from Address 1
+         9: data_o = width_p ' (36'b0001_000000_000001_000000_000000_00_001000); // 0x100100008
                                  // # END SIMULATION
-         8: data_o = width_p ' (36'b0100_00000000000000000000000000_000000); // 0x400000000
+        10: data_o = width_p ' (36'b0100_00000000000000000000000000_000000); // 0x400000000
    default: data_o = 'X;
 endcase
 endmodule

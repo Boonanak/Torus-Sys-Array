@@ -463,7 +463,7 @@ module driver (
          .clk_i  (~core_clk) // Run replay on opposite edge for stability
         ,.reset_i(hard_reset)
         ,.en_i   (trace_enable)
-        ,.halt_i (error_recv)
+        ,.halt_i (1'b0)  // UPDATE: remove halt from receive trace
         
         ,.v_i    (1'b0)
         ,.data_i ('0)
@@ -507,7 +507,7 @@ module driver (
          .clk_i  (~core_clk)
         ,.reset_i(hard_reset)
         ,.en_i   (trace_enable & run_i)
-        ,.halt_i (error_send)
+        ,.halt_i (1'b0)  // UPDATE: remove halt from send trace
 
         ,.v_i    (dut_v_r)
         ,.data_i (dut_data_r)

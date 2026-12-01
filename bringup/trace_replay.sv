@@ -72,7 +72,7 @@ module trace_replay
 
   wire failed   = mismatch_r | timeout_r | overrun_r;
   wire in_range = (rom_len_p == 0) || (addr_r < rom_len_p);
-  wire active   = en_i & ~halt_i & ~reset_i & ~done_r & ~failed;
+  wire active   = en_i & ~halt_i & ~reset_i & ~done_r; // UPDATE: remain active even after failed
 
   assign rom_addr_o = addr_r;
   assign data_o     = rom_data_i[0 +: ring_width_p];
@@ -106,7 +106,7 @@ module trace_replay
           ready_o = 1'b1;
           if (v_i) begin
             if (data_i != data_o) mismatch_now    = 1'b1;   // stay on this line
-            else                  instr_completed = 1'b1;
+                                  instr_completed = 1'b1;   // UPDATE: change this to be outside of the else
           end
         end
         eDone, eFinish: done_n = 1'b1;                       // stay on this line
